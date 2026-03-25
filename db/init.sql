@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS payment_attempts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    transaction_id VARCHAR(255) NOT NULL,
+    service_id VARCHAR(255),
+    service_name VARCHAR(255),
+    amount DECIMAL(10,2),
+    status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+    customer_name VARCHAR(255),
+    customer_email VARCHAR(255),
+    customer_phone VARCHAR(50),
+    customer_country VARCHAR(100),
+    monetbil_transaction_id VARCHAR(255),
+    currency VARCHAR(10) NOT NULL DEFAULT 'XAF',
+    description TEXT,
+    response_data TEXT,
+    payment_method VARCHAR(50),
+    payment_date DATETIME,
+    attempt_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_transaction (transaction_id)
+);
